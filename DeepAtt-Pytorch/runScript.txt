@@ -1,0 +1,25 @@
+--model 参数在modeling.py查找，readme.md里面也有
+
+2012数据集
+python3 main.py --data_root /opt/sjyl/paper2/publicData/VOCtrainval_11-May-2012 --model deeplabv3plus_resnet101 --separable_conv --enable_vis --vis_port 28333 --gpu_id 0 --year 2012 --crop_val --lr 0.01 --crop_size 513 --batch_size 16 --output_stride 16
+
+2012aug数据集
+python3 main.py --data_root /opt/sjyl/paper2/publicData/VOCtrainval_11-May-2012 --model deeplabv3plus_resnet101 --separable_conv --enable_vis --vis_port 28333 --gpu_id 0 --year 2012_aug --crop_val --lr 0.01 --crop_size 513 --batch_size 16 --output_stride 16
+
+验证
+python main.py --model deeplabv3plus_resnet101 --enable_vis --vis_port 28333 --gpu_id 0 --year 2012_aug --crop_val --lr 0.01 --crop_size 513 --batch_size 16 --output_stride 16 --ckpt checkpoints/best_deeplabv3plus_mobilenet_voc_os16.pth --test_only --save_val_results
+
+
+usage: main.py [-h] [--data_root DATA_ROOT] [--dataset {voc,cityscapes}] [--num_classes NUM_CLASSES]
+               [--model {deeplabv3_hrnetv2_32,deeplabv3_hrnetv2_48,deeplabv3_mobilenet,deeplabv3_resnet101,deeplabv3_resnet50,deeplabv3_xception,deeplabv3plus_hrnetv2_32,deeplabv3plus_hrnetv2_48,deeplabv3plus_mobilenet,deeplabv3plus_resnet101,deeplabv3plus_resnet50,deeplabv3plus_xception}]
+               [--separable_conv] [--output_stride {8,16}] [--test_only] [--save_val_results] [--total_itrs TOTAL_ITRS] [--lr LR] [--lr_policy {poly,step}] [--step_size STEP_SIZE] [--crop_val] [--batch_size BATCH_SIZE] [--val_batch_size VAL_BATCH_SIZE] [--crop_size CROP_SIZE] [--ckpt CKPT]
+               [--continue_training] [--loss_type {cross_entropy,focal_loss}] [--gpu_id GPU_ID] [--weight_decay WEIGHT_DECAY] [--random_seed RANDOM_SEED] [--print_interval PRINT_INTERVAL] [--val_interval VAL_INTERVAL] [--download] [--year {2012_aug,2012,2011,2009,2008,2007}] [--enable_vis]
+               [--vis_port VIS_PORT] [--vis_env VIS_ENV] [--vis_num_samples VIS_NUM_SAMPLES]
+
+
+预测
+python3 predict.py --input /opt/sjyl/paper2/publicData/VOCtrainval_11-May-2012/VOCdevkit/VOC2012/JPEGImages/2007_000925.jpg  --dataset voc --model deeplabv3plus_resnet101 --separable_conv --ckpt checkpoints/best_deeplabv3plus_resnet101_voc_os16.pth --save_val_results_to test_results
+
+nvidia-smi
+
+visdom

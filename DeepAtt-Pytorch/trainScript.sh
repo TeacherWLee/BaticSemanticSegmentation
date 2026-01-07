@@ -1,0 +1,1 @@
+python3 main.py --data_root /opt/sjyl/paper2/publicData/VOCtrainval_11-May-2012 --model deeplabv3plus_resnet101 --separable_conv --enable_vis --vis_port 8097 --gpu_id 0 --year 2012 --crop_val --lr 0.01 --crop_size 513 --batch_size 8 --output_stride 16 --loss_type focal_loss
